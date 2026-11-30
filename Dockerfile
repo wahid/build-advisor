@@ -16,7 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git ca-certific
 # .github/workflows/pob-update.yml opens a pull request when a newer release is out.
 # Only src/ and runtime/lua/ are checked out, and tree/item images are deleted
 # (~400 MB, only needed for drawing): the headless engine runs without them.
-ARG POB_REF=v2.68.1
+ARG POB_REF=v2.69.0
 RUN git clone --depth 1 --filter=blob:none --sparse ${POB_REF:+--branch "$POB_REF"} \
         https://github.com/PathOfBuildingCommunity/PathOfBuilding /opt/PathOfBuilding \
     && cd /opt/PathOfBuilding \
